@@ -3,88 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة تحكم القصص</title>
+<title>لوحة تحكم القصص - إدارة الإعلانات</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box} body{background:#0a0a0a;color:#fff;font-family:Arial,sans-serif}
 header{background:#000;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;position:sticky;top:0;z-index:10}
 .logo{font-size:20px;font-weight:900} .logo span{color:#fe2c55}
-.wrap{max-width:520px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;padding:12px 16px;background:#111;border-bottom:1px solid #222;position:sticky;top:53px;z-index:9}
+.tabs button{flex:1;background:#222;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#fe2c55}
+.wrap{max-width:600px;margin:0 auto;padding:16px}
 .card{background:#161616;border:1px solid #222;border-radius:16px;padding:16px;margin-bottom:14px}
-h1{font-size:20px;margin-bottom:6px} .sub{color:#aaa;font-size:13px;margin-bottom:14px}
+h1{font-size:19px;margin-bottom:6px} h2{font-size:16px;margin-bottom:4px}
+.sub{color:#aaa;font-size:13px;margin-bottom:12px;line-height:1.6}
 label{display:block;font-size:13px;margin:12px 0 6px;color:#ddd}
-input,textarea{width:100%;background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;font-size:14px}
-textarea{min-height:60px}
+input,textarea,select{width:100%;background:#222;border:1px solid #333;color:#fff;padding:12px;border-radius:10px;font-size:14px}
+textarea{min-height:70px}
 button{width:100%;background:#fe2c55;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:12px}
-button.secondary{background:#222}
-.video-box{background:#111;border:1px dashed #444;border-radius:12px;padding:12px;margin-top:8px;text-align:center}
-video{width:100%;max-height:280px;border-radius:10px;background:#000}
+button.secondary{background:#222} button.outline{background:transparent;border:1px dashed #fe2c55;color:#fe2c55}
+.ad-block{background:#111;border:1px solid #2a2a2a;border-radius:14px;padding:14px;margin-bottom:14px}
+.ad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ad-head b{font-size:15px} .ad-head p{color:#aaa;font-size:12px;line-height:1.5;margin-top:4px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+.toggle input{width:auto}
+.part{background:#111;border:1px solid #2a2a2a;border-radius:12px;padding:12px;margin-bottom:12px}
+video{width:100%;max-height:240px;border-radius:10px;background:#000;margin-top:8px}
 .story{display:flex;gap:10px;align-items:center;background:#111;border:1px solid #222;border-radius:12px;padding:10px;margin-bottom:10px}
-.story video{width:70px;height:100px;object-fit:cover}
-.story b{font-size:15px} .story p{color:#aaa;font-size:12px}
-.small{font-size:12px;color:#888;margin-top:6px}
+.story video{width:70px;height:100px;object-fit:cover;margin:0}
+.small{font-size:12px;color:#888;margin-top:6px;line-height:1.6}
 .success{background:#0a3d1f;border:1px solid #1f9d55;padding:12px;border-radius:10px;font-size:13px;margin-top:12px;display:none}
+.info{background:#1a1a2e;border:1px solid #333;padding:12px;border-radius:10px;font-size:13px;line-height:1.7}
+.badge{background:#fe2c55;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px}
+.badge.off{background:#333}
 </style>
 </head>
 <body>
 <header><div class="logo">لوحة تحكم <span>القصص</span></div><a href="#" onclick="logout()" style="color:#fff;font-size:13px">خروج</a></header>
+
 <div class="wrap" id="loginBox">
-<div class="card"><h1>دخول لوحة التحكم</h1><p class="sub">اكتب كلمة السر باش تدخل</p>
+<div class="card"><h1>دخول لوحة التحكم</h1><p class="sub">اكتب كلمة السر</p>
 <label>كلمة السر</label><input type="password" id="pass" placeholder="admin123">
-<button onclick="login()">دخول</button><p class="small">كلمة السر الأولى: admin123 - تنجم تبدلها بعد في الإعدادات</p></div>
+<button onclick="login()">دخول</button><p class="small">كلمة السر الأولى: admin123</p></div>
 </div>
 
-<div class="wrap" id="dash" style="display:none">
-<h1>مرحبا بيك في لوحة التحكم</h1><p class="sub">من هنا تزيد قصة جديدة، وترفع فيديو، وتنشر الموقع بلا ما تمس الكود</p>
+<div id="main" style="display:none">
+<div class="tabs">
+<button id="tabStories" class="active" onclick="showTab('stories')">📺 القصص</button>
+<button id="tabAds" onclick="showTab('ads')">💰 كل الإعلانات</button>
+<button id="tabHelp" onclick="showTab('help')">❓ كيفاش؟</button>
+</div>
 
-<div class="card"><h1>زيد قصة جديدة</h1>
+<!-- STORIES TAB -->
+<div class="wrap" id="pageStories">
+<h1>زيد قصة جديدة</h1><p class="sub">القصة تنجم تكون 2، 4، 10، 20 جزء... بلا حد. زيد أجزاء بالزر لتحت.</p>
+<div class="card">
 <label>عنوان القصة</label><input id="title" placeholder="مثال: كثير يا حبيبتي">
-<label>وصف القصة</label><textarea id="desc" placeholder="وصف قصير للقصة..."></textarea>
-<label>فيديو الغلاف / الجزء 1 - رابط الفيديو</label><input id="v1" value="https://tiktok-videos.alahhamzabot.workers.dev/1.mp4">
-<label>فيديو الجزء 2 - رابط</label><input id="v2" placeholder="https://tiktok-videos.alahhamzabot.workers.dev/2.mp4">
-<label>فيديو الجزء 3 - رابط</label><input id="v3" placeholder="https://tiktok-videos.alahhamzabot.workers.dev/3.mp4">
-<label>فيديو الجزء 4 - رابط</label><input id="v4" placeholder="https://tiktok-videos.alahhamzabot.workers.dev/4.mp4">
-<label>أو اختار فيديو من جهازك للمعاينة</label><input type="file" accept="video/*" onchange="preview(this)">
-<div class="video-box"><video id="prev" controls></video><p class="small" id="fileInfo">ما اخترتش فيديو توا</p></div>
+<label>وصف القصة</label><textarea id="desc" placeholder="وصف قصير..."></textarea>
+<h1 style="margin-top:16px">أجزاء القصة</h1>
+<div id="parts"></div>
+<button class="outline" onclick="addPart()">+ زيد جزء آخر (بلا حد)</button>
+<div class="info" style="margin-top:12px"><b>كيفاش ترفع فيديو؟</b><br>1. Cloudflare > R2 > tiktok-videos > Upload وارفع الفيديو مثلا 5.mp4<br>2. انسخ الرابط: https://tiktok-videos.alahhamzabot.workers.dev/5.mp4<br>3. الصقو في خانة "رابط الفيديو" متاع الجزء</div>
 <button onclick="addStory()">حفظ القصة</button>
-<div class="success" id="ok">تم حفظ القصة! توا ظهرت في القائمة لتحت.</div>
+<div class="success" id="ok">تم حفظ القصة!</div>
 </div>
-
-
-<div class="card"><h1>إعلانات بانر - Banner</h1>
-<p class="sub">البانر هو مستطيل إعلان كلاسيكي، يبان في بلاصة واضحة، مكتوب عليه إعلان، ما يقطعش الفيديو.</p>
-<label>كود بانر 300x250 - للجوال (الأحسن لموقعك)</label>
-<textarea id="adBanner300" placeholder="الصق هنا كود Banner 300x250 من Adsterra..."></textarea>
-<p class="small">تجيبو من Adsterra > Banner > 300x250 > Get Code</p>
-<label>كود بانر 320x50 - شريط صغير فوق / لوطا</label>
-<textarea id="adBanner320" placeholder="الصق هنا كود Banner 320x50..."></textarea>
-<label>وين يظهر البانر؟</label>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="bannerHome" checked style="width:auto"> في الرئيسية بين القصص</label>
-<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="bannerParts" checked style="width:auto"> بين أجزاء القصة</label>
-<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="bannerTop" style="width:auto"> في أعلى الموقع</label>
-</div>
-<div class="info"><b>كيفاش يبان؟</b><br>• <b>300x250:</b> مربع متوسط، يبان بين القصص كيما كارت، واضح<br>• <b>320x50:</b> شريط رقيق، يبان فوق ولا لوطا، ما ياخذش برشا بلاصة<br>• البانر يربح أقل من Social Bar و Native، أما ما يقلقش حتى حد، وتنجم تحط معاهم عادي<br>• الأحسن لموقع تيك توك: <b>300x250 بين القصص</b> برك، باش ما تعبيش الشاشة</div>
-<button onclick="saveBanner()">حفظ البانر</button>
-<div class="success" id="okBanner" style="display:none">تم حفظ البانر!</div>
-</div>
-<div class="card"><h1>القصص الموجودة</h1><p class="sub">القائمة هاذي هي اللي تظهر في الموقع</p><div id="list"></div>
+<div class="card"><h1>القصص الموجودة</h1><div id="list"></div>
 <button class="secondary" onclick="exportSite()">تصدير ملف الموقع index.html</button>
-<p class="small">كي تضغط تصدير، باش يتحمل ملف جديد فيه القصص الكل، ترفعو في جيت هاب بلاصة القديم، والموقع يتبدل وحدو.</p>
+<p class="small">كي تضغط تصدير، يتحمل ملف جديد فيه القصص + الإعلانات الكل، ترفعو في جيت هاب بلاصة القديم.</p></div>
 </div>
 
-<div class="card"><h1>كيفاش ترفع فيديو؟</h1><p class="sub">1. امشي لـ Cloudflare > R2 > tiktok-videos > Upload وارفع الفيديو مثلا 2.mp4<br>2. انسخ الرابط متاعو: https://tiktok-videos.alahhamzabot.workers.dev/2.mp4<br>3. الصقو في الفورم فوق في بلاصة الجزء 2<br>4. اضغط حفظ، وبعد تصدير</p></div>
+<!-- ADS TAB - ALL TYPES -->
+<div class="wrap" id="pageAds" style="display:none">
+<h1>إدارة كل الإعلانات 💰</h1><p class="sub">هنا تضيف كل أنواع الإعلانات اللي حكينا عليهم، في بلاصة واحدة. الصق الكود، فعل / سكر النوع، واحفظ. كل نوع عندو زر تفعيل وحدو.</p>
+
+<div class="info" style="margin-bottom:14px"><b>منين تجيب الأكواد؟</b><br>• Adsterra.com > حسابك > كل نوع عندو Get Code<br>• Monetag.com > حسابك > كل نوع عندو Get Code<br>الصق الكود كامل كيما هو، ما تبدل فيه شي.</div>
+
+<!-- 1 SOCIAL BAR -->
+<div class="ad-block">
+<div class="ad-head"><div><b>1. Social Bar <span class="badge" id="bSocial">مفعل</span></b><p>شريط صغير يطلع من تحت الشاشة، ديما موجود، ما يقطعش الفيديو. هذا اللي يربح أكثر.</p></div><label class="toggle"><input type="checkbox" id="enSocial" checked onchange="toggleBadge('enSocial','bSocial')"> مفعل</label></div>
+<label>كود Social Bar - Adsterra</label><textarea id="adSocial" placeholder="الصق هنا كود Social Bar كامل <script>...</script>"></textarea>
+<label>كود Social Bar - Monetag (اختياري)</label><textarea id="adSocialM" placeholder="الصق هنا كود Monetag Social Bar..."></textarea>
+<label>وين يظهر؟</label><select id="placeSocial"><option>في الموقع الكل - الرئيسية + القصص</option><option>في الرئيسية برك</option><option>في القصص برك</option></select>
+</div>
+
+<!-- 2 NATIVE -->
+<div class="ad-block">
+<div class="ad-head"><div><b>2. Native <span class="badge" id="bNative">مفعل</span></b><p>يبان كيما كارت قصة، مكتوب عليه "إعلان" صغير. يظهر بين القصص وبين الأجزاء.</p></div><label class="toggle"><input type="checkbox" id="enNative" checked onchange="toggleBadge('enNative','bNative')"> مفعل</label></div>
+<label>كود Native - Adsterra</label><textarea id="adNative" placeholder="الصق هنا كود Native..."></textarea>
+<label>وين يظهر؟</label><select id="placeNative"><option>بين القصص + بين الأجزاء</option><option>بين القصص برك</option><option>بين الأجزاء برك</option></select>
+</div>
+
+<!-- 3 BANNER 300x250 -->
+<div class="ad-block">
+<div class="ad-head"><div><b>3. بانر Banner 300x250 <span class="badge off" id="bBanner300">مسكر</span></b><p>مربع إعلان متوسط، يبان بين القصص. واضح، ما يقلقش.</p></div><label class="toggle"><input type="checkbox" id="enBanner300" onchange="toggleBadge('enBanner300','bBanner300')"> مفعل</label></div>
+<label>كود بانر 300x250</label><textarea id="adBanner300" placeholder="الصق هنا كود Banner 300x250..."></textarea>
+</div>
+
+<!-- 4 BANNER 320x50 -->
+<div class="ad-block">
+<div class="ad-head"><div><b>4. بانر Banner 320x50 <span class="badge off" id="bBanner320">مسكر</span></b><p>شريط رقيق فوق ولا لوطا، ما ياخذش بلاصة.</p></div><label class="toggle"><input type="checkbox" id="enBanner320" onchange="toggleBadge('enBanner320','bBanner320')"> مفعل</label></div>
+<label>كود بانر 320x50</label><textarea id="adBanner320" placeholder="الصق هنا كود Banner 320x50..."></textarea>
+</div>
+
+<!-- 5 POPUNDER -->
+<div class="ad-block">
+<div class="ad-head"><div><b>5. Popunder - في الخلفية <span class="badge off" id="bPop">مسكر</span></b><p>يتحل في تاب ورا الموقع، الزائر ما يحسش بيه وهو يتفرج. يربح، أما الأحسن مرة في اليوم برك.</p></div><label class="toggle"><input type="checkbox" id="enPop" onchange="toggleBadge('enPop','bPop')"> مفعل</label></div>
+<label>كود Popunder</label><textarea id="adPop" placeholder="الصق هنا كود Popunder..."></textarea>
+<label>قداش مرة؟</label><select id="popFreq"><option>مرة واحدة في اليوم للزائر (الأحسن)</option><option>كل مرة يدخل</option></select>
+</div>
+
+<!-- 6 DIRECT LINK - BUTTON NEXT -->
+<div class="ad-block">
+<div class="ad-head"><div><b>6. Direct Link - زر "الجزء التالي" <span class="badge" id="bDirect">مفعل</span></b><p>المشاهد يضغط على الزر الكبير، أول حاجة يتحل الرابط المباشر، وبعد يمشي للجزء التالي. واللي يحب يتصفح حر بلا زر، ينجم يعمل Swipe بلا إعلان.</p></div><label class="toggle"><input type="checkbox" id="enDirect" checked onchange="toggleBadge('enDirect','bDirect')"> مفعل</label></div>
+<label>نص الزر</label><input id="btnText" value="شاهد الجزء التالي">
+<label>رابط Direct Link - اللي يتحل أول حاجة</label><input id="btnDirect" placeholder="https://xxxx.adsterra.com/...">
+<p class="small">تجيبو من Adsterra > Direct Link > Get Link. هذا رابط، موش كود.</p>
+</div>
+
+<!-- 7 DIRECT LINK - ANOTHER STORY -->
+<div class="ad-block">
+<div class="ad-head"><div><b>7. Direct Link - زر "شاهد قصة أخرى" <span class="badge" id="bDirect2">مفعل</span></b><p>نفس الفكرة: يضغط على "شاهد قصة أخرى"، يتحل الرابط المباشر أولا، وبعد تمشي لقصة أخرى.</p></div><label class="toggle"><input type="checkbox" id="enDirect2" checked onchange="toggleBadge('enDirect2','bDirect2')"> مفعل</label></div>
+<label>نص الزر</label><input id="btnText2" value="شاهد قصة أخرى">
+<label>رابط Direct Link - زر قصة أخرى</label><input id="btnDirect2" placeholder="نفس الرابط ولا رابط آخر...">
+</div>
+
+<button onclick="saveAllAds()">💾 حفظ كل الإعلانات</button>
+<div class="success" id="okAds">تم حفظ كل الإعلانات! توا اعمل تصدير من صفحة القصص باش يتحطو في الموقع.</div>
+<div class="info" style="margin-top:12px"><b>الخلطة اللي ننصح بيها في الأول:</b><br>فعل: Social Bar + Native + Direct Link (الزوز أزرار)<br>سكر: Banner + Popunder في الأول، جربهم بعد أسبوع كان تحب تزيد الربح.<br>هكا الموقع يبقى خفيف وما يهربش الزوار.</div>
+</div>
+
+<!-- HELP -->
+<div class="wrap" id="pageHelp" style="display:none">
+<div class="card"><h1>كيفاش تخدم باللوحة؟</h1><p class="sub"><b>القصص:</b> زيد قصة، حط روابط الفيديو من R2، احفظ، صدر index.html، ارفعو في جيت هاب.<br><br><b>الإعلانات:</b> امشي لتبويب "كل الإعلانات"، الصق أكواد Adsterra / Monetag، فعل اللي تحب، احفظ، وبعد صدر index.html.<br><br><b>التصفح:</b> المشاهد عندو اختيارين: يتصفح حر بلا زر (Swipe) بلا إعلان، ولا يضغط على الزر الكبير فيتحل الرابط المباشر أولا.<br><br><b>الـ 404:</b> كان admin.html يعطيك 404، معناها الملف مازال ما ترفعش في جيت هاب ولا كلاودفلير ما عملش Deploy جديد. اعمل Redeploy.</p></div>
+</div>
+
 </div>
 
 <script>
 let stories = JSON.parse(localStorage.getItem('stories')||'[]');
-if(stories.length===0){stories=[{title:'كثير يا حبيبتي',desc:'قصة كاملة في الموقع',v1:'https://tiktok-videos.alahhamzabot.workers.dev/1.mp4',v2:'https://tiktok-videos.alahhamzabot.workers.dev/1.mp4',v3:'https://tiktok-videos.alahhamzabot.workers.dev/1.mp4',v4:'https://tiktok-videos.alahhamzabot.workers.dev/1.mp4'}];}
-function render(){let el=document.getElementById('list');el.innerHTML='';stories.forEach((s,i)=>{el.innerHTML+=`<div class="story"><video src="${s.v1}" muted></video><div style="flex:1"><b>${s.title}</b><p>${s.desc} - 4 أجزاء</p></div><button style="width:auto;padding:8px 12px;background:#333" onclick="delStory(${i})">مسح</button></div>`});}
-function login(){let p=document.getElementById('pass').value;if(p==='admin123'){document.getElementById('loginBox').style.display='none';document.getElementById('dash').style.display='block';render();}else{alert('كلمة السر غالطة، جرب admin123');}}
+if(stories.length===0){stories=[{title:'كثير يا حبيبتي',desc:'قصة كاملة في الموقع',parts:['https://tiktok-videos.alahhamzabot.workers.dev/1.mp4','https://tiktok-videos.alahhamzabot.workers.dev/1.mp4','https://tiktok-videos.alahhamzabot.workers.dev/1.mp4','https://tiktok-videos.alahhamzabot.workers.dev/1.mp4']}];}
+let partCount=4;
+function showTab(t){document.getElementById('pageStories').style.display=t==='stories'?'block':'none'; document.getElementById('pageAds').style.display=t==='ads'?'block':'none'; document.getElementById('pageHelp').style.display=t==='help'?'block':'none'; document.getElementById('tabStories').className=t==='stories'?'active':''; document.getElementById('tabAds').className=t==='ads'?'active':''; document.getElementById('tabHelp').className=t==='help'?'active':'';}
+function toggleBadge(chk,badge){let on=document.getElementById(chk).checked; let b=document.getElementById(badge); b.textContent=on?'مفعل':'مسكر'; b.className=on?'badge':'badge off';}
+function renderParts(){let el=document.getElementById('parts'); el.innerHTML=''; for(let i=0;i<partCount;i++){el.innerHTML+=`<div class="part"><b>الجزء ${i+1}</b><label>رابط الفيديو - الجزء ${i+1}</label><input id="part-${i}" placeholder="https://tiktok-videos.alahhamzabot.workers.dev/${i+1}.mp4" value="${i===0?'https://tiktok-videos.alahhamzabot.workers.dev/1.mp4':''}"><label style="color:#aaa">اختار من جهازك للمعاينة فقط (ما يرفعش وحدو)</label><input type="file" accept="video/*" onchange="preview(this,${i})"><video id="prev-${i}" controls style="display:none"></video></div>`;}}
+function addPart(){partCount++; renderParts();}
+function preview(inp,i){let f=inp.files[0]; if(!f) return; let v=document.getElementById('prev-'+i); v.style.display='block'; v.src=URL.createObjectURL(f);}
+function renderList(){let el=document.getElementById('list'); el.innerHTML=''; stories.forEach((s,idx)=>{el.innerHTML+=`<div class="story"><video src="${s.parts[0]}" muted></video><div style="flex:1"><b>${s.title}</b><p>${s.parts.length} أجزاء • ${s.desc}</p></div><button style="width:auto;padding:8px 12px;background:#333" onclick="delStory(${idx})">مسح</button></div>`});}
+function login(){let p=document.getElementById('pass').value; if(p==='admin123'){document.getElementById('loginBox').style.display='none'; document.getElementById('main').style.display='block'; renderParts(); renderList(); loadAds();} else alert('كلمة السر غالطة، جرب admin123');}
 function logout(){location.reload();}
-function preview(inp){let f=inp.files[0];if(!f) return;let url=URL.createObjectURL(f);document.getElementById('prev').src=url;document.getElementById('fileInfo').textContent=f.name+' - '+(f.size/1024/1024).toFixed(2)+' MB - بعد الرفع في R2، الرابط باش يكون: https://tiktok-videos.alahhamzabot.workers.dev/'+f.name;}
-function addStory(){let t=document.getElementById('title').value;if(!t){alert('اكتب عنوان القصة');return;}stories.push({title:t,desc:document.getElementById('desc').value||'قصة كاملة في الموقع',v1:document.getElementById('v1').value||'https://tiktok-videos.alahhamzabot.workers.dev/1.mp4',v2:document.getElementById('v2').value||document.getElementById('v1').value,v3:document.getElementById('v3').value||document.getElementById('v1').value,v4:document.getElementById('v4').value||document.getElementById('v1').value});localStorage.setItem('stories',JSON.stringify(stories));document.getElementById('ok').style.display='block';render();}
-function delStory(i){if(confirm('تمسح القصة هاذي؟')){stories.splice(i,1);localStorage.setItem('stories',JSON.stringify(stories));render();}}
-function exportSite(){let cards='';let pages='';stories.forEach((s,idx)=>{cards+=`<div class="card" onclick="openStory(${idx})"><video src="${s.v1}" muted playsinline preload="metadata"></video><div class="card-info"><b>${s.title}</b><p>4 أجزاء • قصة كاملة في الموقع</p><span class="btn">شاهد كل الأجزاء</span></div></div>`;});let html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قصص</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:Arial}header{padding:14px;display:flex;justify-content:space-between;border-bottom:1px solid #222}.wrap{max-width:480px;margin:0 auto;padding:14px}.card{background:#111;border-radius:16px;overflow:hidden;margin-bottom:16px}.card video{width:100%;aspect-ratio:9/16;object-fit:cover}.card-info{padding:12px}.btn{display:block;text-align:center;background:#fe2c55;color:#fff;padding:12px;border-radius:12px;margin-top:10px}</style></head><body><header><b>قصص • TikTok</b><span>الرئيسية</span></header><div class="wrap"><h1>قصص كاملة - كل الأجزاء هنا</h1>'+cards+'</div></body></html>';let blob=new Blob([html],{type:'text/html'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();alert('تحمل ملف index.html الجديد، ارفعو في جيت هاب بلاصة القديم');}
+function addStory(){let t=document.getElementById('title').value; if(!t){alert('اكتب عنوان القصة'); return;} let parts=[]; for(let i=0;i<partCount;i++){let v=document.getElementById('part-'+i).value; if(v) parts.push(v);} if(parts.length===0) parts.push('https://tiktok-videos.alahhamzabot.workers.dev/1.mp4'); stories.push({title:t,desc:document.getElementById('desc').value||'قصة كاملة في الموقع',parts}); localStorage.setItem('stories',JSON.stringify(stories)); document.getElementById('ok').style.display='block'; renderList();}
+function delStory(i){if(confirm('تمسح القصة؟')){stories.splice(i,1); localStorage.setItem('stories',JSON.stringify(stories)); renderList();}}
+function saveAllAds(){let ads={social:document.getElementById('adSocial').value, socialM:document.getElementById('adSocialM').value, native:document.getElementById('adNative').value, banner300:document.getElementById('adBanner300').value, banner320:document.getElementById('adBanner320').value, pop:document.getElementById('adPop').value, direct:document.getElementById('btnDirect').value, direct2:document.getElementById('btnDirect2').value, en:{social:document.getElementById('enSocial').checked, native:document.getElementById('enNative').checked, banner300:document.getElementById('enBanner300').checked, banner320:document.getElementById('enBanner320').checked, pop:document.getElementById('enPop').checked, direct:document.getElementById('enDirect').checked, direct2:document.getElementById('enDirect2').checked}}; localStorage.setItem('allAds',JSON.stringify(ads)); document.getElementById('okAds').style.display='block';}
+function loadAds(){try{let a=JSON.parse(localStorage.getItem('allAds')||'{}'); if(!a.en) return; document.getElementById('adSocial').value=a.social||''; document.getElementById('adNative').value=a.native||''; document.getElementById('adBanner300').value=a.banner300||''; document.getElementById('adBanner320').value=a.banner320||''; document.getElementById('adPop').value=a.pop||''; document.getElementById('btnDirect').value=a.direct||''; document.getElementById('btnDirect2').value=a.direct2||'';}catch(e){}}
+function exportSite(){let ads={}; try{ads=JSON.parse(localStorage.getItem('allAds')||'{}')}catch(e){}; let cards=''; stories.forEach((s,idx)=>{cards+=`<div class="card"><video src="${s.parts[0]}" muted playsinline preload="metadata"></video><div class="card-info"><b>${s.title}</b><p>${s.parts.length} أجزاء</p><button onclick="openDirect('${(ads.direct||'').replace(/'/g,'')}')">شاهد الجزء التالي</button><button onclick="openDirect('${(ads.direct2||'').replace(/'/g,'')}')">شاهد قصة أخرى</button></div></div>`; if(ads.en && ads.en.native && ads.native && idx%2===1){cards+=`<div>${ads.native}</div>`;} if(ads.en && ads.en.banner300 && ads.banner300 && idx%2===1){cards+=`<div>${ads.banner300}</div>`;}}); let html='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قصص</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:Arial}.wrap{max-width:480px;margin:0 auto;padding:14px}.card{background:#111;border-radius:16px;overflow:hidden;margin-bottom:16px}.card video{width:100%;aspect-ratio:9/16;object-fit:cover}.card-info{padding:12px}button{display:block;width:100%;background:#fe2c55;color:#fff;padding:12px;border:0;border-radius:12px;margin-top:8px}</style></head><body><div class="wrap"><h1>قصص كاملة</h1>'+cards+'</div><script>function openDirect(l){if(l) window.open(l,"_blank");}<' + '/script>'+(ads.en && ads.en.social ? ads.social||'' : '')+(ads.en && ads.en.pop ? ads.pop||'' : '')+'</body></html>'; let blob=new Blob([html],{type:'text/html'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='index.html'; a.click(); alert('تحمل ملف index.html الجديد فيه القصص + الإعلانات');}
+renderParts();
 </script>
 </body>
 </html>
