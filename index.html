@@ -5,67 +5,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قصص كاملة</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:Arial}
-header{padding:14px 16px;display:flex;justify-content:space-between;border-bottom:1px solid #222}
+*{margin:0;padding:0;box-sizing:border-box} body{background:#000;color:#fff;font-family:Arial}
+header{padding:14px 16px;display:flex;justify-content:space-between;border-bottom:1px solid #222;position:sticky;top:0;background:#000;z-index:10}
 .wrap{max-width:480px;margin:0 auto;padding:14px}
-.card{background:#111;border-radius:16px;overflow:hidden;margin-bottom:16px}
+.card{background:#111;border-radius:16px;overflow:hidden;margin-bottom:18px;cursor:pointer}
 .card video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
-.card-info{padding:12px}
-.card-info b{font-size:17px}
-.card-info p{color:#aaa;font-size:13px;margin:6px 0}
-button{display:block;width:100%;background:#fe2c55;color:#fff;padding:13px;border:0;border-radius:12px;margin-top:8px;font-weight:800;cursor:pointer}
+.card-info{padding:14px} .card-info b{font-size:17px} .card-info p{color:#aaa;font-size:13px;margin:6px 0 12px}
+.part{background:#111;border-radius:16px;overflow:hidden;margin-bottom:18px}
+.part video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;display:block}
+.part-info{padding:14px} .part-info b{font-size:16px}
+button,.btn{width:100%;background:#fe2c55;color:#fff;border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:8px;display:block;text-align:center;text-decoration:none}
 button.secondary{background:#222}
-.parts{padding:0 12px 12px}
-.parts b{font-size:14px}
-.parts video{border-radius:12px;margin:8px 0}
-.small{font-size:12px;color:#888;text-align:center;margin:10px 0;line-height:1.6}
+.ad-box{background:#111;border-radius:12px;padding:10px;text-align:center;margin-bottom:18px;overflow:hidden}
+.small{font-size:12px;color:#888;text-align:center;margin:10px 0}
+.back{color:#fff;text-decoration:none;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
-<header><b>قصص كاملة</b><span style="color:#aaa;font-size:13px">الرئيسية</span></header>
+<header><span id="headerTitle">قصص كاملة</span><span style="color:#aaa;font-size:13px">الرئيسية</span></header>
 <div class="wrap">
-<h1>قصص كاملة</h1>
 
-<div class="card">
-<!-- ✅ صلحنا الرابط: كان alahhamzabot بحرف H زايد، توا alahamzabot بحرف H واحد -->
-<!-- ✅ زدنا controls باش الفيديو يخدم كي تضغط عليه -->
-<video src="https://tiktok-videos.alahamzabot.workers.dev/1.mp4" controls playsinline preload="metadata"></video>
-<div class="card-info">
-<b>قصة الام والسبع اطفال</b>
-<p>2 أجزاء • قصة كاملة في الموقع</p>
-<!-- زر الجزء التالي: يفتح الرابط المباشر أولا، وبعد يهبط للجزء 2 -->
-<button onclick="openDirect('https://uplcm.com/4/12445741', 'part2')">شاهد الجزء التالي</button>
-<!-- زر قصة أخرى: يفتح الرابط المباشر أولا -->
-<button class="secondary" onclick="openDirect('https://uplcm.com/4/12445740', 'other')">شاهد قصة أخرى</button>
-<p class="small">تنجم زادة تهبط لتحت وتتفرج بلا ما تضغط على الزر - تصفح حر بلا إعلان</p>
-</div>
-<div class="parts" id="part2">
-<b>الجزء 1</b>
-<video src="https://tiktok-videos.alahamzabot.workers.dev/1.mp4" controls playsinline preload="metadata"></video>
-<b>الجزء 2</b>
-<video src="https://tiktok-videos.alahamzabot.workers.dev/1.mp4" controls playsinline preload="metadata"></video>
-</div>
-</div>
-
-<p class="small">التصفح الحر: هبط لتحت باش تشوف القصص الكل بلا إعلان.<br>الزر الكبير: يفتح الرابط المباشر أولا، وبعد يمشي للجزء التالي.</p>
-</div>
-
-<script>
-function openDirect(link, target){
-  if(link) window.open(link, "_blank");
-  // بعد ما يتحل الرابط المباشر، نهبط للجزء 2 ولا نبقى
-  if(target === 'part2'){
-    setTimeout(()=>{
-      document.getElementById('part2').scrollIntoView({behavior:'smooth'});
-    }, 600);
-  }
-}
+<!-- ================= الرئيسية - تظهر البطاقة برك ================= -->
+<div id="home">
+<h1 style="font-size:20px;margin:8px 0">قصص كاملة - كل الأجزاء هنا</h1>
+<p class="small">اضغط على القصة باش تشوف كل الأجزاء</p>
+<div class="ad-box"><script>
+  atOptions = {'key' : 'a5785b48cdf1cb56e9b3f441a5c6748f','format' : 'iframe','height' : 50,'width' : 320,'params' : {}};
 </script>
-<!-- ✅ أكواد الإعلانات متاعك - خليتهم كيما هوما، ما مسيتهمش -->
-<!-- Social Bar - Adsterra -->
+<script data-cfasync="false" src="https://bancadeltempoidea.org/22/a5785b48cdf1cb56e9b3f441a5c6748f"></script></div>
+
+<div class="card" onclick="openStory()">
+<video src="https://tiktok-videos.alahamzabot.workers.dev/1.mp4" muted playsinline preload="metadata"></video>
+<div class="card-info"><b>قصة الام والسبع اطفال</b><p>5 أجزاء • اضغط باش تشوف كل الأجزاء</p><span class="btn">شاهد كل الأجزاء</span></div>
+</div>
+
+<div class="ad-box"><script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/561a3f99a2cd59b2643683daefc8c890"></script>
+<div id="container-561a3f99a2cd59b2643683daefc8c890"></div></div>
+<div class="ad-box"><script>
+  atOptions = {'key' : 'decedb0c78f3a173fbdee2d95cacd361','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+</script>
+<script data-cfasync="false" src="https://bancadeltempoidea.org/22/decedb0c78f3a173fbdee2d95cacd361"></script></div>
+
+<div class="card" onclick="openStory()">
+<video src="https://tiktok-videos.alahamzabot.workers.dev/1.mp4" muted playsinline preload="metadata"></video>
+<div class="card-info"><b>كثير يا حبيبتي</b><p>4 أجزاء • اضغط باش تشوف كل الأجزاء</p><span class="btn">شاهد كل الأجزاء</span></div>
+</div>
+</div>
+
+<!-- ================= صفحة القصة - مخبية حتى تضغط على البطاقة ================= -->
+<div id="story" style="display:none">
+<a class="back" onclick="goHome()">← ارجع للرئيسية</a>
+<h1 style="font-size:19px;margin:12px 0 8px">قصة الام والسبع اطفال - 5 أجزاء</h1>
+<p style="color:#aaa;font-size:13px;margin-bottom:14px">تصفح حر: هبط لتحت باش تشوف الأجزاء الكل بلا إعلان. ولا اضغط الزر الكبير باش يتحل الرابط المباشر أولا.</p>
+
+<div class="part">
+<video src="https://tiktok-videos.alahamzabot.workers.dev/1.mp4" controls playsinline preload="metadata"></video>
+<div class="part-info"><b>الجزء 1 </b><button onclick="openDirect('https://uplcm.com/4/12445741')">شاهد الجزء التالي - الجزء 2</button></div>
+</div>
+<div class="ad-box"><script>
+  atOptions = {'key' : 'a5785b48cdf1cb56e9b3f441a5c6748f','format' : 'iframe','height' : 50,'width' : 320,'params' : {}};
+</script>
+<script data-cfasync="false" src="https://bancadeltempoidea.org/22/a5785b48cdf1cb56e9b3f441a5c6748f"></script></div>
+<div class="part">
+<video src="https://tiktok-videos.alahamzabot.workers.dev/2.mp4" controls playsinline preload="metadata"></video>
+<div class="part-info"><b>الجزء 2 </b><button onclick="openDirect('https://uplcm.com/4/12445741')">شاهد الجزء التالي - الجزء 3</button></div>
+</div>
+<div class="ad-box"><script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/561a3f99a2cd59b2643683daefc8c890"></script>
+<div id="container-561a3f99a2cd59b2643683daefc8c890"></div></div>
+<div class="part">
+<video src="https://tiktok-videos.alahamzabot.workers.dev/3.mp4" controls playsinline preload="metadata"></video>
+<div class="part-info"><b>الجزء 3 </b><button onclick="openDirect('https://uplcm.com/4/12445741')">شاهد الجزء التالي - الجزء 4</button></div>
+</div>
+<div class="ad-box"><script>
+  atOptions = {'key' : 'decedb0c78f3a173fbdee2d95cacd361','format' : 'iframe','height' : 250,'width' : 300,'params' : {}};
+</script>
+<script data-cfasync="false" src="https://bancadeltempoidea.org/22/decedb0c78f3a173fbdee2d95cacd361"></script></div>
+<div class="part">
+<video src="https://tiktok-videos.alahamzabot.workers.dev/4.mp4" controls playsinline preload="metadata"></video>
+<div class="part-info"><b>الجزء 4 </b><button onclick="openDirect('https://uplcm.com/4/12445741')">شاهد الجزء التالي - الجزء 5</button></div>
+</div>
+<div class="ad-box"><script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/561a3f99a2cd59b2643683daefc8c890"></script>
+<div id="container-561a3f99a2cd59b2643683daefc8c890"></div></div>
+<div class="part">
+<video src="https://tiktok-videos.alahamzabot.workers.dev/5.mp4" controls playsinline preload="metadata"></video>
+<div class="part-info"><b>الجزء 5 - الأخير</b><button class="secondary" onclick="openDirect('https://uplcm.com/4/12445740')">شاهد قصة أخرى</button></div>
+</div>
+
+<button class="secondary" onclick="goHome()">ارجع للرئيسية</button>
+</div>
+
+</div>
+<script>
+function openStory(){ document.getElementById('home').style.display='none'; document.getElementById('story').style.display='block'; document.getElementById('headerTitle').innerText='قصة الام والسبع اطفال'; window.scrollTo(0,0); }
+function goHome(){ document.getElementById('story').style.display='none'; document.getElementById('home').style.display='block'; document.getElementById('headerTitle').innerText='قصص كاملة'; window.scrollTo(0,0); }
+function openDirect(l){ if(l) window.open(l,"_blank"); }
+</script>
 <script data-cfasync="false" src="https://bancadeltempoidea.org/14/e3c025d3413f2f7847ab9322204dad76"></script>
-<!-- Monetag -->
 <script>(function(s){s.dataset.zone='12445734',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 </body>
 </html>
